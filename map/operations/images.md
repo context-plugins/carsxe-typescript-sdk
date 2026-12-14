@@ -18,27 +18,27 @@ Accessor: `client.images` · Source: `src/resources/images.ts` · 1 operation ·
 
 **Fields** — `Images.GetVehicleImagesRequest` (11):
 
-| Field | Channel | Type | Req |
-| --- | --- | --- | --- |
-| `make` | `query` | `string` | yes |
-| `model` | `query` | `string` | yes |
-| `year` | `query` | `string` | no |
-| `trim` | `query` | `string` | no |
-| `color` | `query` | `string` | no |
-| `transparent` | `query` | `boolean` | no |
-| `angle` | `query` | `AngleGetVehicleImages` | no |
-| `photoType` | `query` | `PhotoTypeGetVehicleImages` | no |
-| `size` | `query` | `SizeGetVehicleImages` | no |
-| `license` | `query` | `LicenseGetVehicleImages` | no |
-| `format` | `query` | `FormatVariantJgsrfi` | no |
+| Field | Channel | Type | Req | Default |
+| --- | --- | --- | --- | --- |
+| `make` | `query` | `string` | yes | — |
+| `model` | `query` | `string` | yes | — |
+| `year` | `query` | `string` | no | — |
+| `trim` | `query` | `string` | no | — |
+| `color` | `query` | `string` | no | — |
+| `transparent` | `query` | `boolean` | no | — |
+| `angle` | `query` | `Angle` | no | — |
+| `photoType` | `query` | `PhotoType` | no | — |
+| `size` | `query` | `Size` | no | — |
+| `license` | `query` | `License` | no | — |
+| `format` | `query` | `Format` | no | `Format.Json` |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `AngleGetVehicleImages` | `angleGetVehicleImagesSchema` | `src/models/angle-get-vehicle-images.ts` |
-| `PhotoTypeGetVehicleImages` | `photoTypeGetVehicleImagesSchema` | `src/models/photo-type-get-vehicle-images.ts` |
-| `SizeGetVehicleImages` | `sizeGetVehicleImagesSchema` | `src/models/size-get-vehicle-images.ts` |
-| `LicenseGetVehicleImages` | `licenseGetVehicleImagesSchema` | `src/models/license-get-vehicle-images.ts` |
-| `FormatVariantJgsrfi` | `formatVariantJgsrfiSchema` | `src/models/format-variant-jgsrfi.ts` |
+| `Angle` | `angleSchema` | `src/models/angle.ts` |
+| `PhotoType` | `photoTypeSchema` | `src/models/photo-type.ts` |
+| `Size` | `sizeSchema` | `src/models/size.ts` |
+| `License` | `licenseSchema` | `src/models/license.ts` |
+| `Format` | `formatSchema` | `src/models/format.ts` |
 | `ImagesResponse` | `imagesResponseSchema` | `src/models/images-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 | `UsageLimitError` | `usageLimitErrorSchema` | `src/models/usage-limit-error.ts` |

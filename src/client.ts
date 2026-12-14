@@ -19,12 +19,7 @@ import { buildServers, type Servers } from "./servers.js";
 /**
  * CarsXE is a vehicle data API platform offering VIN decoding, vehicle specifications, market
  * value, license plate decoding, vehicle recalls and related lookups. All endpoints accept an API
- * key as a query string parameter `key`., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE
- * is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC.,
- * CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves,
- * LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by
- * PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data
- * API by PiWaves, LLC.
+ * key as a query string parameter `key`.
  */
 export class CarsxeClient {
   readonly #rawClient: RawClient;

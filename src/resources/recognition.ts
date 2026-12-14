@@ -36,7 +36,7 @@ export class Recognition {
   }
 
   /**
-   * recognizePlate
+   * Plate Image Recognition
    *
    * @remarks
    * Extract a license plate number from an image of a vehicle. Send a JSON body containing an
@@ -74,7 +74,7 @@ export class Recognition {
   }
 
   /**
-   * vinOcr
+   * VIN OCR
    *
    * @remarks
    * Extract a VIN from a photo. Send a JSON body containing an `image_url` field with either a URL

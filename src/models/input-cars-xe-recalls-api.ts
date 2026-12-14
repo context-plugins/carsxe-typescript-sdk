@@ -1,7 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 
-export type Input1 = {
+export type InputCarsXeRecallsApi = {
   year?: string;
   make?: string;
   model?: string;
@@ -9,7 +9,7 @@ export type Input1 = {
   additionalProperties?: Record<string, JsonValue>;
 };
 
-export const input1Schema: Schema<Input1> = s.object<Input1>(
+export const inputCarsXeRecallsApiSchema: Schema<InputCarsXeRecallsApi> = s.object<InputCarsXeRecallsApi>(
   {
     year: s.optional(s.string()),
     make: s.optional(s.string()),

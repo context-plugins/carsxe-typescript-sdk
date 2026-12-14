@@ -7,12 +7,9 @@ import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
-import {
-  conditionGetMarketValueV2Schema,
-  type ConditionGetMarketValueV2,
-} from "../models/condition-get-market-value-v2.js";
+import { conditionSchema, type Condition } from "../models/condition.js";
 import { errorSchema, type Error } from "../models/error.js";
-import { formatVariantJgsrfiSchema, type FormatVariantJgsrfi } from "../models/format-variant-jgsrfi.js";
+import { Format, formatSchema } from "../models/format.js";
 import { marketvalueResponseSchema, type MarketvalueResponse } from "../models/marketvalue-response.js";
 import { usageLimitErrorSchema, type UsageLimitError } from "../models/usage-limit-error.js";
 import {
@@ -36,7 +33,7 @@ export class MarketValue {
   }
 
   /**
-   * getMarketValue
+   * Vehicle Market Value (v1)
    *
    * @remarks
    * Get the market value of a vehicle by VIN, including retail, trade-in and auction values.
@@ -62,11 +59,7 @@ export class MarketValue {
         pathParams: [],
         query: [
           { name: "vin", value: request.vin, schema: s.string() },
-          {
-            name: "format",
-            value: request.format,
-            schema: s.optional(s.lazy(() => formatVariantJgsrfiSchema)),
-          },
+          { name: "format", value: request.format, schema: s.defaulted(formatSchema, Format.Json) },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -80,7 +73,7 @@ export class MarketValue {
   }
 
   /**
-   * getMarketValueV2
+   * Vehicle Market Value (v2)
    *
    * @remarks
    * Get detailed market values for a VIN, including wholesale, retail and trade-in values across
@@ -109,11 +102,7 @@ export class MarketValue {
           { name: "vin", value: request.vin, schema: s.string() },
           { name: "state", value: request.state, schema: s.optional(s.string()) },
           { name: "mileage", value: request.mileage, schema: s.optional(s.float64()) },
-          {
-            name: "condition",
-            value: request.condition,
-            schema: s.optional(s.lazy(() => conditionGetMarketValueV2Schema)),
-          },
+          { name: "condition", value: request.condition, schema: s.optional(s.lazy(() => conditionSchema)) },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -131,14 +120,14 @@ export namespace MarketValue {
   export type GetMarketValueRequest = {
     /** The 17 character long vehicle identification number. */
     vin: string;
-    /** The format of the response. One of `json` or `xml`. */
-    format?: FormatVariantJgsrfi;
+    /** The format of the response. One of `json` or `xml`. @default Format.Json */
+    format?: Format;
   };
 
   export const getMarketValueRequestSchema: Schema<GetMarketValueRequest> = s.lazySchema(() =>
     s.object<GetMarketValueRequest>({
       vin: s.string().check(s.minLength(17), s.maxLength(17)),
-      format: s.optional(s.lazy(() => formatVariantJgsrfiSchema)),
+      format: s.defaulted(formatSchema, Format.Json),
     }),
   );
 
@@ -171,7 +160,7 @@ export namespace MarketValue {
      */
     mileage?: number;
     /** The overall condition of the vehicle. */
-    condition?: ConditionGetMarketValueV2;
+    condition?: Condition;
   };
 
   export const getMarketValueV2RequestSchema: Schema<GetMarketValueV2Request> = s.lazySchema(() =>
@@ -179,7 +168,7 @@ export namespace MarketValue {
       vin: s.string().check(s.minLength(17), s.maxLength(17)),
       state: s.optional(s.string()),
       mileage: s.optional(s.float64()),
-      condition: s.optional(s.lazy(() => conditionGetMarketValueV2Schema)),
+      condition: s.optional(s.lazy(() => conditionSchema)),
     }),
   );
 

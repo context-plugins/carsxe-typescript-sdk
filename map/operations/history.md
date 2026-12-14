@@ -18,14 +18,14 @@ Accessor: `client.history` · Source: `src/resources/history.ts` · 1 operation 
 
 **Fields** — `History.GetVehicleHistoryRequest` (2):
 
-| Field | Channel | Type | Req |
-| --- | --- | --- | --- |
-| `vin` | `query` | `string` | yes |
-| `format` | `query` | `FormatVariantJgsrfi` | no |
+| Field | Channel | Type | Req | Default |
+| --- | --- | --- | --- | --- |
+| `vin` | `query` | `string` | yes | — |
+| `format` | `query` | `Format` | no | `Format.Json` |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `FormatVariantJgsrfi` | `formatVariantJgsrfiSchema` | `src/models/format-variant-jgsrfi.ts` |
+| `Format` | `formatSchema` | `src/models/format.ts` |
 | `HistoryResponse` | `historyResponseSchema` | `src/models/history-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 | `UsageLimitError` | `usageLimitErrorSchema` | `src/models/usage-limit-error.ts` |

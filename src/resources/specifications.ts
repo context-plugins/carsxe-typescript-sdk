@@ -7,16 +7,13 @@ import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
+import { deepdataSchema, type Deepdata } from "../models/deepdata.js";
 import {
-  deepdataGetVehicleSpecsSchema,
-  type DeepdataGetVehicleSpecs,
-} from "../models/deepdata-get-vehicle-specs.js";
-import {
-  disableIntVinDecodingGetVehicleSpecsSchema,
-  type DisableIntVinDecodingGetVehicleSpecs,
-} from "../models/disable-int-vin-decoding-get-vehicle-specs.js";
+  disableIntVinDecodingSchema,
+  type DisableIntVinDecoding,
+} from "../models/disable-int-vin-decoding.js";
 import { errorSchema, type Error } from "../models/error.js";
-import { formatVariantJgsrfiSchema, type FormatVariantJgsrfi } from "../models/format-variant-jgsrfi.js";
+import { Format, formatSchema } from "../models/format.js";
 import { specsResponseSchema, type SpecsResponse } from "../models/specs-response.js";
 import { usageLimitErrorSchema, type UsageLimitError } from "../models/usage-limit-error.js";
 import {
@@ -40,7 +37,7 @@ export class Specifications {
   }
 
   /**
-   * getInternationalVinDecoder
+   * International VIN Decoder
    *
    * @remarks
    * Decode a non-US (international) VIN into vehicle attributes.
@@ -77,7 +74,7 @@ export class Specifications {
   }
 
   /**
-   * getVehicleSpecs
+   * Vehicle Specifications (VIN decoder)
    *
    * @remarks
    * Decode a 17-character VIN and return detailed vehicle specifications, including attributes,
@@ -105,20 +102,12 @@ export class Specifications {
         pathParams: [],
         query: [
           { name: "vin", value: request.vin, schema: s.string() },
-          {
-            name: "format",
-            value: request.format,
-            schema: s.optional(s.lazy(() => formatVariantJgsrfiSchema)),
-          },
-          {
-            name: "deepdata",
-            value: request.deepdata,
-            schema: s.optional(s.lazy(() => deepdataGetVehicleSpecsSchema)),
-          },
+          { name: "format", value: request.format, schema: s.defaulted(formatSchema, Format.Json) },
+          { name: "deepdata", value: request.deepdata, schema: s.optional(s.lazy(() => deepdataSchema)) },
           {
             name: "disableIntVINDecoding",
             value: request.disableIntVinDecoding,
-            schema: s.optional(s.lazy(() => disableIntVinDecodingGetVehicleSpecsSchema)),
+            schema: s.optional(s.lazy(() => disableIntVinDecodingSchema)),
           },
         ],
         headers: [],
@@ -167,26 +156,26 @@ export namespace Specifications {
   export type GetVehicleSpecsRequest = {
     /** The 17 character long vehicle identification number. */
     vin: string;
-    /** The format of the response. One of `json` or `xml`. */
-    format?: FormatVariantJgsrfi;
+    /** The format of the response. One of `json` or `xml`. @default Format.Json */
+    format?: Format;
     /**
      * Request extra data. Set to `1` to use. Significantly slower than the regular request but
      * retrieves additional data.
      */
-    deepdata?: DeepdataGetVehicleSpecs;
+    deepdata?: Deepdata;
     /**
      * Set to `1` to disable the International VIN decoding fallback and return an error instead of
      * a potential partial response.
      */
-    disableIntVinDecoding?: DisableIntVinDecodingGetVehicleSpecs;
+    disableIntVinDecoding?: DisableIntVinDecoding;
   };
 
   export const getVehicleSpecsRequestSchema: Schema<GetVehicleSpecsRequest> = s.lazySchema(() =>
     s.object<GetVehicleSpecsRequest>({
       vin: s.string().check(s.minLength(17), s.maxLength(17)),
-      format: s.optional(s.lazy(() => formatVariantJgsrfiSchema)),
-      deepdata: s.optional(s.lazy(() => deepdataGetVehicleSpecsSchema)),
-      disableIntVinDecoding: s.optional(s.lazy(() => disableIntVinDecodingGetVehicleSpecsSchema)),
+      format: s.defaulted(formatSchema, Format.Json),
+      deepdata: s.optional(s.lazy(() => deepdataSchema)),
+      disableIntVinDecoding: s.optional(s.lazy(() => disableIntVinDecodingSchema)),
     }),
   );
 

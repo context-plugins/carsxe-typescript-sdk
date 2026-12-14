@@ -8,7 +8,7 @@ import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 import { errorSchema, type Error } from "../models/error.js";
-import { formatVariantJgsrfiSchema, type FormatVariantJgsrfi } from "../models/format-variant-jgsrfi.js";
+import { Format, formatSchema } from "../models/format.js";
 import { historyResponseSchema, type HistoryResponse } from "../models/history-response.js";
 import { usageLimitErrorSchema, type UsageLimitError } from "../models/usage-limit-error.js";
 import type { Servers } from "../servers.js";
@@ -28,7 +28,7 @@ export class History {
   }
 
   /**
-   * getVehicleHistory
+   * Vehicle History
    *
    * @remarks
    * Retrieve a vehicle history report by VIN, including title, brand, junk/salvage and insurance
@@ -55,11 +55,7 @@ export class History {
         pathParams: [],
         query: [
           { name: "vin", value: request.vin, schema: s.string() },
-          {
-            name: "format",
-            value: request.format,
-            schema: s.optional(s.lazy(() => formatVariantJgsrfiSchema)),
-          },
+          { name: "format", value: request.format, schema: s.defaulted(formatSchema, Format.Json) },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -77,14 +73,14 @@ export namespace History {
   export type GetVehicleHistoryRequest = {
     /** The 17 character long vehicle identification number. */
     vin: string;
-    /** The format of the response. One of `json` or `xml`. */
-    format?: FormatVariantJgsrfi;
+    /** The format of the response. One of `json` or `xml`. @default Format.Json */
+    format?: Format;
   };
 
   export const getVehicleHistoryRequestSchema: Schema<GetVehicleHistoryRequest> = s.lazySchema(() =>
     s.object<GetVehicleHistoryRequest>({
       vin: s.string().check(s.minLength(17), s.maxLength(17)),
-      format: s.optional(s.lazy(() => formatVariantJgsrfiSchema)),
+      format: s.defaulted(formatSchema, Format.Json),
     }),
   );
 

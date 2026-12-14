@@ -19,7 +19,7 @@ export class Auth {
   }
 
   /**
-   * validateKey
+   * Validate the API key
    *
    * @returns Validation result
    *

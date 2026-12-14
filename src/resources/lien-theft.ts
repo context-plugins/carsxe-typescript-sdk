@@ -27,7 +27,7 @@ export class LienTheft {
   }
 
   /**
-   * getLienTheft
+   * Lien & Theft records
    *
    * @remarks
    * Check a VIN for active lien and theft records (US).

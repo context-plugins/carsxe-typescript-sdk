@@ -46,11 +46,11 @@ Accessor: `client.yearMakeModel` Â· Source: `src/resources/year-make-model.ts` Â
 | `make` | `query` | `string` | yes |
 | `model` | `query` | `string` | yes |
 | `trim` | `query` | `string` | no |
-| `allTrimOptions` | `query` | `DeepdataGetYearMakeModel` | no |
+| `allTrimOptions` | `query` | `AllTrimOptions` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `DeepdataGetYearMakeModel` | `deepdataGetYearMakeModelSchema` | `src/models/deepdata-get-year-make-model.ts` |
+| `AllTrimOptions` | `allTrimOptionsSchema` | `src/models/all-trim-options.ts` |
 | `V1YmmResponse` | `v1YmmResponseSchema` | `src/models/v1-ymm-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 | `UsageLimitError` | `usageLimitErrorSchema` | `src/models/usage-limit-error.ts` |
@@ -69,7 +69,7 @@ Accessor: `client.yearMakeModel` Â· Source: `src/resources/year-make-model.ts` Â
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `dimension` | `query` | `DimensionGetYearMakeModelOptions` | no |
+| `dimension` | `query` | `Dimension` | no |
 | `year` | `query` | `string` | no |
 | `make` | `query` | `string` | no |
 | `model` | `query` | `string` | no |
@@ -77,7 +77,7 @@ Accessor: `client.yearMakeModel` Â· Source: `src/resources/year-make-model.ts` Â
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `DimensionGetYearMakeModelOptions` | `dimensionGetYearMakeModelOptionsSchema` | `src/models/dimension-get-year-make-model-options.ts` |
+| `Dimension` | `dimensionSchema` | `src/models/dimension.ts` |
 | `V1YmmOptionsResponse` | `v1YmmOptionsResponseSchema` | `src/models/v1-ymm-options-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 | `UsageLimitError` | `usageLimitErrorSchema` | `src/models/usage-limit-error.ts` |

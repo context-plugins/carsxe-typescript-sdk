@@ -1,7 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 
-export type Data1 = {
+export type DataV1RecallsBatchSubmitResponse = {
   batchId?: string;
   status?: string;
   totalVins?: number;
@@ -15,13 +15,14 @@ export type Data1 = {
   additionalProperties?: Record<string, JsonValue>;
 };
 
-export const data1Schema: Schema<Data1> = s.object<Data1>(
-  {
-    batchId: s.optional(s.string()),
-    status: s.optional(s.string()),
-    totalVins: s.optional(s.int()),
-    processedVins: s.optional(s.int()),
-    batchToken: s.optional(s.string()),
-  },
-  { additionalProperties: s.json() },
-);
+export const dataV1RecallsBatchSubmitResponseSchema: Schema<DataV1RecallsBatchSubmitResponse> =
+  s.object<DataV1RecallsBatchSubmitResponse>(
+    {
+      batchId: s.optional(s.string()),
+      status: s.optional(s.string()),
+      totalVins: s.optional(s.int()),
+      processedVins: s.optional(s.int()),
+      batchToken: s.optional(s.string()),
+    },
+    { additionalProperties: s.json() },
+  );

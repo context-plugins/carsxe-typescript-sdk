@@ -3,8 +3,8 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { usageSchema, type Usage } from "./usage.js";
 
 export type UsageLimitErrorError = {
-  /** @default "False" */
-  success?: "False";
+  /** @default false */
+  success?: false;
   message: string;
   usage?: Usage;
   /** Properties the service sent or accepts beyond those declared. */
@@ -13,7 +13,7 @@ export type UsageLimitErrorError = {
 
 export const usageLimitErrorErrorSchema: Schema<UsageLimitErrorError> = s.object<UsageLimitErrorError>(
   {
-    success: s.defaulted(s.literal("False"), "False"),
+    success: s.defaulted(s.literal(false), false),
     message: s.string(),
     usage: s.optional(s.lazy(() => usageSchema)),
   },

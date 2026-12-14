@@ -6,22 +6,13 @@ import { anyAuth, orAnonymous } from "../core/auth/schemes.js";
 import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
-import {
-  angleGetVehicleImagesSchema,
-  type AngleGetVehicleImages,
-} from "../models/angle-get-vehicle-images.js";
+import { angleSchema, type Angle } from "../models/angle.js";
 import { errorSchema, type Error } from "../models/error.js";
-import { formatVariantJgsrfiSchema, type FormatVariantJgsrfi } from "../models/format-variant-jgsrfi.js";
+import { Format, formatSchema } from "../models/format.js";
 import { imagesResponseSchema, type ImagesResponse } from "../models/images-response.js";
-import {
-  licenseGetVehicleImagesSchema,
-  type LicenseGetVehicleImages,
-} from "../models/license-get-vehicle-images.js";
-import {
-  photoTypeGetVehicleImagesSchema,
-  type PhotoTypeGetVehicleImages,
-} from "../models/photo-type-get-vehicle-images.js";
-import { sizeGetVehicleImagesSchema, type SizeGetVehicleImages } from "../models/size-get-vehicle-images.js";
+import { licenseSchema, type License } from "../models/license.js";
+import { photoTypeSchema, type PhotoType } from "../models/photo-type.js";
+import { sizeSchema, type Size } from "../models/size.js";
 import { usageLimitErrorSchema, type UsageLimitError } from "../models/usage-limit-error.js";
 import type { Servers } from "../servers.js";
 
@@ -40,7 +31,7 @@ export class Images {
   }
 
   /**
-   * getVehicleImages
+   * Vehicle Images
    *
    * @remarks
    * Retrieve images of a vehicle by make, model and other filters.
@@ -71,27 +62,11 @@ export class Images {
           { name: "trim", value: request.trim, schema: s.optional(s.string()) },
           { name: "color", value: request.color, schema: s.optional(s.string()) },
           { name: "transparent", value: request.transparent, schema: s.optional(s.boolean()) },
-          {
-            name: "angle",
-            value: request.angle,
-            schema: s.optional(s.lazy(() => angleGetVehicleImagesSchema)),
-          },
-          {
-            name: "photoType",
-            value: request.photoType,
-            schema: s.optional(s.lazy(() => photoTypeGetVehicleImagesSchema)),
-          },
-          { name: "size", value: request.size, schema: s.optional(s.lazy(() => sizeGetVehicleImagesSchema)) },
-          {
-            name: "license",
-            value: request.license,
-            schema: s.optional(s.lazy(() => licenseGetVehicleImagesSchema)),
-          },
-          {
-            name: "format",
-            value: request.format,
-            schema: s.optional(s.lazy(() => formatVariantJgsrfiSchema)),
-          },
+          { name: "angle", value: request.angle, schema: s.optional(s.lazy(() => angleSchema)) },
+          { name: "photoType", value: request.photoType, schema: s.optional(s.lazy(() => photoTypeSchema)) },
+          { name: "size", value: request.size, schema: s.optional(s.lazy(() => sizeSchema)) },
+          { name: "license", value: request.license, schema: s.optional(s.lazy(() => licenseSchema)) },
+          { name: "format", value: request.format, schema: s.defaulted(formatSchema, Format.Json) },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -120,18 +95,18 @@ export namespace Images {
     /** Prioritize images with transparent background. Defaults to `true`. */
     transparent?: boolean;
     /** The angle to show the car in. */
-    angle?: AngleGetVehicleImages;
+    angle?: Angle;
     /**
      * Request images of the interior, exterior or engine. Can only be used in conjunction with
      * year, make, model and trim query params.
      */
-    photoType?: PhotoTypeGetVehicleImages;
+    photoType?: PhotoType;
     /** Request images of a given size. Defaults to all sizes. */
-    size?: SizeGetVehicleImages;
+    size?: Size;
     /** Filter images by license type. Leave blank to return all images. */
-    license?: LicenseGetVehicleImages;
-    /** The format of the response. One of `json` or `xml`. */
-    format?: FormatVariantJgsrfi;
+    license?: License;
+    /** The format of the response. One of `json` or `xml`. @default Format.Json */
+    format?: Format;
   };
 
   export class GetVehicleImagesError extends ApiError {

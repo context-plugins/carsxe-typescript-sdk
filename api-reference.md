@@ -147,7 +147,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>vin</code> | <code>string</code> | The 17 character long vehicle identification number. |
-| <code>format?</code> | <code>[FormatVariantJgsrfi](src/models/format-variant-jgsrfi.ts)</code> | The format of the response. One of `json` or `xml`. |
+| <code>format?</code> | <code>[Format](src/models/format.ts)</code> | The format of the response. One of `json` or `xml`.<br>**Default**: "json" |
 
 </dd>
 </dl>
@@ -250,11 +250,11 @@ if (result.ok) {
 | <code>trim?</code> | <code>string</code> | The vehicle trim. |
 | <code>color?</code> | <code>string</code> | The vehicle color. |
 | <code>transparent?</code> | <code>boolean</code> | Prioritize images with transparent background. Defaults to `true`. |
-| <code>angle?</code> | <code>[AngleGetVehicleImages](src/models/angle-get-vehicle-images.ts)</code> | The angle to show the car in. |
-| <code>photoType?</code> | <code>[PhotoTypeGetVehicleImages](src/models/photo-type-get-vehicle-images.ts)</code> | Request images of the interior, exterior or engine. Can only be used in conjunction with year, make, model and trim query params. |
-| <code>size?</code> | <code>[SizeGetVehicleImages](src/models/size-get-vehicle-images.ts)</code> | Request images of a given size. Defaults to all sizes. |
-| <code>license?</code> | <code>[LicenseGetVehicleImages](src/models/license-get-vehicle-images.ts)</code> | Filter images by license type. Leave blank to return all images. |
-| <code>format?</code> | <code>[FormatVariantJgsrfi](src/models/format-variant-jgsrfi.ts)</code> | The format of the response. One of `json` or `xml`. |
+| <code>angle?</code> | <code>[Angle](src/models/angle.ts)</code> | The angle to show the car in. |
+| <code>photoType?</code> | <code>[PhotoType](src/models/photo-type.ts)</code> | Request images of the interior, exterior or engine. Can only be used in conjunction with year, make, model and trim query params. |
+| <code>size?</code> | <code>[Size](src/models/size.ts)</code> | Request images of a given size. Defaults to all sizes. |
+| <code>license?</code> | <code>[License](src/models/license.ts)</code> | Filter images by license type. Leave blank to return all images. |
+| <code>format?</code> | <code>[Format](src/models/format.ts)</code> | The format of the response. One of `json` or `xml`.<br>**Default**: "json" |
 
 </dd>
 </dl>
@@ -439,7 +439,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>vin</code> | <code>string</code> | The 17 character long vehicle identification number. |
-| <code>format?</code> | <code>[FormatVariantJgsrfi](src/models/format-variant-jgsrfi.ts)</code> | The format of the response. One of `json` or `xml`. |
+| <code>format?</code> | <code>[Format](src/models/format.ts)</code> | The format of the response. One of `json` or `xml`.<br>**Default**: "json" |
 
 </dd>
 </dl>
@@ -530,7 +530,7 @@ if (result.ok) {
 | <code>vin</code> | <code>string</code> | The 17 character long vehicle identification number. |
 | <code>state?</code> | <code>string</code> | The US state of the vehicle to get the market value for. |
 | <code>mileage?</code> | <code>number</code> | The current mileage of the vehicle used to adjust the market value. Must be a valid numeric value. |
-| <code>condition?</code> | <code>[ConditionGetMarketValueV2](src/models/condition-get-market-value-v2.ts)</code> | The overall condition of the vehicle. |
+| <code>condition?</code> | <code>[Condition](src/models/condition.ts)</code> | The overall condition of the vehicle. |
 
 </dd>
 </dl>
@@ -633,7 +633,7 @@ if (result.ok) {
 | <code>plate</code> | <code>string</code> | The vehicle registration number or license plate number. |
 | <code>state</code> | <code>string</code> | The two letter state code (US) such as `CA` or `NY`, Australian state, or Brazil `BR`, United Kingdom `UK`, Ireland `IR`, Italy `IT`, Spain `ES`, India `IND`, Mexico `MX`, New Zealand `NZ`. |
 | <code>country?</code> | <code>string</code> | Country code, e.g. Australia `AU`. Optional for `US`. |
-| <code>format?</code> | <code>[FormatVariantJgsrfi](src/models/format-variant-jgsrfi.ts)</code> | The format of the response. One of `json` or `xml`. |
+| <code>format?</code> | <code>[Format](src/models/format.ts)</code> | The format of the response. One of `json` or `xml`.<br>**Default**: "json" |
 
 </dd>
 </dl>
@@ -833,7 +833,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>plate</code> | <code>string</code> | The vehicle registration number or license plate number. |
 | <code>state</code> | <code>string</code> | Two-letter abbreviation for one of the 50 US states, the District of Columbia (`DC`), or Puerto Rico (`PR`). |
-| <code>decodeVin?</code> | <code>[DecodeVinDecodeUsPlate](src/models/decode-vin-decode-us-plate.ts)</code> | Set to `true` or `1` to decode the resolved VIN and include a `vehicle_specs` object in the response (identical in shape to the Specifications endpoint response). |
+| <code>decodeVin?</code> | <code>[DecodeVin](src/models/decode-vin.ts)</code> | Set to `true` or `1` to decode the resolved VIN and include a `vehicle_specs` object in the response (identical in shape to the Specifications endpoint response). |
 
 </dd>
 </dl>
@@ -1771,9 +1771,9 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>vin</code> | <code>string</code> | The 17 character long vehicle identification number. |
-| <code>format?</code> | <code>[FormatVariantJgsrfi](src/models/format-variant-jgsrfi.ts)</code> | The format of the response. One of `json` or `xml`. |
-| <code>deepdata?</code> | <code>[DeepdataGetVehicleSpecs](src/models/deepdata-get-vehicle-specs.ts)</code> | Request extra data. Set to `1` to use. Significantly slower than the regular request but retrieves additional data. |
-| <code>disableIntVinDecoding?</code> | <code>[DisableIntVinDecodingGetVehicleSpecs](src/models/disable-int-vin-decoding-get-vehicle-specs.ts)</code> | Set to `1` to disable the International VIN decoding fallback and return an error instead of a potential partial response. |
+| <code>format?</code> | <code>[Format](src/models/format.ts)</code> | The format of the response. One of `json` or `xml`.<br>**Default**: "json" |
+| <code>deepdata?</code> | <code>[Deepdata](src/models/deepdata.ts)</code> | Request extra data. Set to `1` to use. Significantly slower than the regular request but retrieves additional data. |
+| <code>disableIntVinDecoding?</code> | <code>[DisableIntVinDecoding](src/models/disable-int-vin-decoding.ts)</code> | Set to `1` to disable the International VIN decoding fallback and return an error instead of a potential partial response. |
 
 </dd>
 </dl>
@@ -1967,7 +1967,7 @@ if (result.ok) {
 | <code>make</code> | <code>string</code> | The manufacturer of the vehicle (e.g., Toyota, Ford, BMW). |
 | <code>model</code> | <code>string</code> | The specific model of the vehicle (e.g., Camry, F-150, X5). |
 | <code>trim?</code> | <code>string</code> | The vehicle trim (e.g., XLE, XSE). |
-| <code>allTrimOptions?</code> | <code>[DeepdataGetYearMakeModel](src/models/deepdata-get-year-make-model.ts)</code> | Return all trim options available for the year, make and model. Set to `1` to use. |
+| <code>allTrimOptions?</code> | <code>[AllTrimOptions](src/models/all-trim-options.ts)</code> | Return all trim options available for the year, make and model. Set to `1` to use. |
 
 </dd>
 </dl>
@@ -2055,7 +2055,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>dimension?</code> | <code>[DimensionGetYearMakeModelOptions](src/models/dimension-get-year-make-model-options.ts)</code> | Return exactly this array when required filters are present. If omitted, the response is inferred automatically from `make`/`model`/`year`. |
+| <code>dimension?</code> | <code>[Dimension](src/models/dimension.ts)</code> | Return exactly this array when required filters are present. If omitted, the response is inferred automatically from `make`/`model`/`year`. |
 | <code>year?</code> | <code>string</code> | Filter to a specific manufacturing year. Required when filtering by `model` without `make`. |
 | <code>make?</code> | <code>string</code> | Filter to a specific manufacturer (e.g., Toyota, Ford, Lexus). Required for `dimension=models`. |
 | <code>model?</code> | <code>string</code> | Filter to a specific model (e.g., Camry, F-150, LX). Required for `dimension=trims` and for `dimension=variants` unless both `year` and `make` are set. |

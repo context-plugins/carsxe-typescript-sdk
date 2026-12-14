@@ -6,12 +6,9 @@ import { anyAuth, orAnonymous } from "../core/auth/schemes.js";
 import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
-import {
-  decodeVinDecodeUsPlateSchema,
-  type DecodeVinDecodeUsPlate,
-} from "../models/decode-vin-decode-us-plate.js";
+import { decodeVinSchema, type DecodeVin } from "../models/decode-vin.js";
 import { errorSchema, type Error } from "../models/error.js";
-import { formatVariantJgsrfiSchema, type FormatVariantJgsrfi } from "../models/format-variant-jgsrfi.js";
+import { Format, formatSchema } from "../models/format.js";
 import { platedecoderResponseSchema, type PlatedecoderResponse } from "../models/platedecoder-response.js";
 import { usageLimitErrorSchema, type UsageLimitError } from "../models/usage-limit-error.js";
 import {
@@ -39,7 +36,7 @@ export class PlateDecoder {
   }
 
   /**
-   * decodePlate
+   * License Plate Decoder (v1)
    *
    * @remarks
    * Decode a license plate into vehicle data. Internally proxies to the v2 plate decoder. The
@@ -69,11 +66,7 @@ export class PlateDecoder {
           { name: "plate", value: request.plate, schema: s.string() },
           { name: "state", value: request.state, schema: s.string() },
           { name: "country", value: request.country, schema: s.optional(s.string()) },
-          {
-            name: "format",
-            value: request.format,
-            schema: s.optional(s.lazy(() => formatVariantJgsrfiSchema)),
-          },
+          { name: "format", value: request.format, schema: s.defaulted(formatSchema, Format.Json) },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -87,7 +80,7 @@ export class PlateDecoder {
   }
 
   /**
-   * decodePlateV2
+   * License Plate Decoder (v2)
    *
    * @remarks
    * Decode a license plate into vehicle data across 60+ supported countries. `country` is an ISO
@@ -135,7 +128,7 @@ export class PlateDecoder {
   }
 
   /**
-   * decodeUsPlate
+   * US Vehicle Plate Decoder
    *
    * @remarks
    * Look up a US vehicle by license plate number and state. Returns the VIN, year, make, model,
@@ -167,11 +160,7 @@ export class PlateDecoder {
         query: [
           { name: "plate", value: request.plate, schema: s.string() },
           { name: "state", value: request.state, schema: s.string() },
-          {
-            name: "decodeVIN",
-            value: request.decodeVin,
-            schema: s.optional(s.lazy(() => decodeVinDecodeUsPlateSchema)),
-          },
+          { name: "decodeVIN", value: request.decodeVin, schema: s.optional(s.lazy(() => decodeVinSchema)) },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -197,8 +186,8 @@ export namespace PlateDecoder {
     state: string;
     /** Country code, e.g. Australia `AU`. Optional for `US`. */
     country?: string;
-    /** The format of the response. One of `json` or `xml`. */
-    format?: FormatVariantJgsrfi;
+    /** The format of the response. One of `json` or `xml`. @default Format.Json */
+    format?: Format;
   };
 
   export class DecodePlateError extends ApiError {
@@ -274,7 +263,7 @@ export namespace PlateDecoder {
      * Set to `true` or `1` to decode the resolved VIN and include a `vehicle_specs` object in the
      * response (identical in shape to the Specifications endpoint response).
      */
-    decodeVin?: DecodeVinDecodeUsPlate;
+    decodeVin?: DecodeVin;
   };
 
   export class DecodeUsPlateError extends ApiError {

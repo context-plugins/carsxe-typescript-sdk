@@ -18,14 +18,14 @@ Accessor: `client.marketValue` · Source: `src/resources/market-value.ts` · 2 o
 
 **Fields** — `MarketValue.GetMarketValueRequest` (2):
 
-| Field | Channel | Type | Req |
-| --- | --- | --- | --- |
-| `vin` | `query` | `string` | yes |
-| `format` | `query` | `FormatVariantJgsrfi` | no |
+| Field | Channel | Type | Req | Default |
+| --- | --- | --- | --- | --- |
+| `vin` | `query` | `string` | yes | — |
+| `format` | `query` | `Format` | no | `Format.Json` |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `FormatVariantJgsrfi` | `formatVariantJgsrfiSchema` | `src/models/format-variant-jgsrfi.ts` |
+| `Format` | `formatSchema` | `src/models/format.ts` |
 | `MarketvalueResponse` | `marketvalueResponseSchema` | `src/models/marketvalue-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 | `UsageLimitError` | `usageLimitErrorSchema` | `src/models/usage-limit-error.ts` |
@@ -47,11 +47,11 @@ Accessor: `client.marketValue` · Source: `src/resources/market-value.ts` · 2 o
 | `vin` | `query` | `string` | yes |
 | `state` | `query` | `string` | no |
 | `mileage` | `query` | `number` | no |
-| `condition` | `query` | `ConditionGetMarketValueV2` | no |
+| `condition` | `query` | `Condition` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ConditionGetMarketValueV2` | `conditionGetMarketValueV2Schema` | `src/models/condition-get-market-value-v2.ts` |
+| `Condition` | `conditionSchema` | `src/models/condition.ts` |
 | `V2MarketvalueResponse` | `v2MarketvalueResponseSchema` | `src/models/v2-marketvalue-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 | `UsageLimitError` | `usageLimitErrorSchema` | `src/models/usage-limit-error.ts` |

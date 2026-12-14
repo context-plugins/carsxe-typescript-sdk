@@ -16,16 +16,28 @@ export { YearMakeModel } from "./resources/year-make-model.js";
 
 export { colorSchema, type Color } from "./models/color.js";
 export { dataSchema, type Data } from "./models/data.js";
-export { data1Schema, type Data1 } from "./models/data1.js";
-export { data2Schema, type Data2 } from "./models/data2.js";
-export { data3Schema, type Data3 } from "./models/data3.js";
+export {
+  dataV1RecallsBatchResultsResponseSchema,
+  type DataV1RecallsBatchResultsResponse,
+} from "./models/data-v1-recalls-batch-results-response.js";
+export {
+  dataV1RecallsBatchStatusResponseSchema,
+  type DataV1RecallsBatchStatusResponse,
+} from "./models/data-v1-recalls-batch-status-response.js";
+export {
+  dataV1RecallsBatchSubmitResponseSchema,
+  type DataV1RecallsBatchSubmitResponse,
+} from "./models/data-v1-recalls-batch-submit-response.js";
 export { errorSchema, type Error } from "./models/error.js";
 export { errorErrorSchema, type ErrorError } from "./models/error-error.js";
 export { historyResponseSchema, type HistoryResponse } from "./models/history-response.js";
 export { imageSchema, type Image } from "./models/image.js";
 export { imagesResponseSchema, type ImagesResponse } from "./models/images-response.js";
 export { inputSchema, type Input } from "./models/input.js";
-export { input1Schema, type Input1 } from "./models/input1.js";
+export {
+  inputCarsXeRecallsApiSchema,
+  type InputCarsXeRecallsApi,
+} from "./models/input-cars-xe-recalls-api.js";
 export { marketvalueResponseSchema, type MarketvalueResponse } from "./models/marketvalue-response.js";
 export {
   obdcodesdecoderResponseSchema,
@@ -41,9 +53,15 @@ export {
   type PlaterecognitionResponse,
 } from "./models/platerecognition-response.js";
 export { resultSchema, type Result } from "./models/result.js";
-export { result1Schema, type Result1 } from "./models/result1.js";
+export {
+  resultCarsXeRecognitionApiSchema,
+  type ResultCarsXeRecognitionApi,
+} from "./models/result-cars-xe-recognition-api.js";
 export { specsResponseSchema, type SpecsResponse } from "./models/specs-response.js";
-export { specsResponse1Schema, type SpecsResponse1 } from "./models/specs-response1.js";
+export {
+  specsResponseV1UsPlatedecoderResponseSchema,
+  type SpecsResponseV1UsPlatedecoderResponse,
+} from "./models/specs-response-v1-us-platedecoder-response.js";
 export { successEnvelopeSchema, type SuccessEnvelope } from "./models/success-envelope.js";
 export { tradeInValueSchema, type TradeInValue } from "./models/trade-in-value.js";
 export { usageSchema, type Usage } from "./models/usage.js";
@@ -86,48 +104,17 @@ export {
   type V2PlatedecoderResponse,
 } from "./models/v2-platedecoder-response.js";
 export { warrantySchema, type Warranty } from "./models/warranty.js";
+export { AllTrimOptions, allTrimOptionsSchema } from "./models/all-trim-options.js";
 export { Angle, angleSchema } from "./models/angle.js";
-export { AngleGetVehicleImages, angleGetVehicleImagesSchema } from "./models/angle-get-vehicle-images.js";
 export { Condition, conditionSchema } from "./models/condition.js";
-export {
-  ConditionGetMarketValueV2,
-  conditionGetMarketValueV2Schema,
-} from "./models/condition-get-market-value-v2.js";
 export { DecodeVin, decodeVinSchema } from "./models/decode-vin.js";
-export { DecodeVinDecodeUsPlate, decodeVinDecodeUsPlateSchema } from "./models/decode-vin-decode-us-plate.js";
 export { Deepdata, deepdataSchema } from "./models/deepdata.js";
-export {
-  DeepdataGetVehicleSpecs,
-  deepdataGetVehicleSpecsSchema,
-} from "./models/deepdata-get-vehicle-specs.js";
-export {
-  DeepdataGetYearMakeModel,
-  deepdataGetYearMakeModelSchema,
-} from "./models/deepdata-get-year-make-model.js";
 export { Dimension, dimensionSchema } from "./models/dimension.js";
-export {
-  DimensionGetYearMakeModelOptions,
-  dimensionGetYearMakeModelOptionsSchema,
-} from "./models/dimension-get-year-make-model-options.js";
 export { DisableIntVinDecoding, disableIntVinDecodingSchema } from "./models/disable-int-vin-decoding.js";
-export {
-  DisableIntVinDecodingGetVehicleSpecs,
-  disableIntVinDecodingGetVehicleSpecsSchema,
-} from "./models/disable-int-vin-decoding-get-vehicle-specs.js";
 export { Format, formatSchema } from "./models/format.js";
-export { FormatVariantJgsrfi, formatVariantJgsrfiSchema } from "./models/format-variant-jgsrfi.js";
 export { License, licenseSchema } from "./models/license.js";
-export {
-  LicenseGetVehicleImages,
-  licenseGetVehicleImagesSchema,
-} from "./models/license-get-vehicle-images.js";
 export { PhotoType, photoTypeSchema } from "./models/photo-type.js";
-export {
-  PhotoTypeGetVehicleImages,
-  photoTypeGetVehicleImagesSchema,
-} from "./models/photo-type-get-vehicle-images.js";
 export { Size, sizeSchema } from "./models/size.js";
-export { SizeGetVehicleImages, sizeGetVehicleImagesSchema } from "./models/size-get-vehicle-images.js";
 
 export {
   CoreError as CarsxeError,

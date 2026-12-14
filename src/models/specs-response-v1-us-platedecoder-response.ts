@@ -4,7 +4,7 @@ import { colorSchema, type Color } from "./color.js";
 import { warrantySchema, type Warranty } from "./warranty.js";
 
 /** Full vehicle specifications (only present when `decodeVIN=true`). */
-export type SpecsResponse1 = {
+export type SpecsResponseV1UsPlatedecoderResponse = {
   success?: boolean;
   /** Echo of the input parameters specified by the query. */
   input?: Record<string, unknown>;
@@ -26,16 +26,17 @@ export type SpecsResponse1 = {
   additionalProperties?: Record<string, JsonValue>;
 };
 
-export const specsResponse1Schema: Schema<SpecsResponse1> = s.object<SpecsResponse1>(
-  {
-    success: s.optional(s.boolean()),
-    input: s.optional(s.record(s.string(), s.unknown())),
-    timestamp: s.optional(s.string()),
-    attributes: s.optional(s.record(s.string(), s.unknown())),
-    colors: s.optional(s.array(s.lazy(() => colorSchema))),
-    equipment: s.optional(s.record(s.string(), s.unknown())),
-    warranties: s.optional(s.array(s.lazy(() => warrantySchema))),
-    deepdata: s.optional(s.record(s.string(), s.unknown())),
-  },
-  { additionalProperties: s.json() },
-);
+export const specsResponseV1UsPlatedecoderResponseSchema: Schema<SpecsResponseV1UsPlatedecoderResponse> =
+  s.object<SpecsResponseV1UsPlatedecoderResponse>(
+    {
+      success: s.optional(s.boolean()),
+      input: s.optional(s.record(s.string(), s.unknown())),
+      timestamp: s.optional(s.string()),
+      attributes: s.optional(s.record(s.string(), s.unknown())),
+      colors: s.optional(s.array(s.lazy(() => colorSchema))),
+      equipment: s.optional(s.record(s.string(), s.unknown())),
+      warranties: s.optional(s.array(s.lazy(() => warrantySchema))),
+      deepdata: s.optional(s.record(s.string(), s.unknown())),
+    },
+    { additionalProperties: s.json() },
+  );

@@ -1,10 +1,13 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { data3Schema, type Data3 } from "./data3.js";
+import {
+  dataV1RecallsBatchResultsResponseSchema,
+  type DataV1RecallsBatchResultsResponse,
+} from "./data-v1-recalls-batch-results-response.js";
 
 export type V1RecallsBatchResultsResponse = {
   success?: boolean;
-  data?: Data3;
+  data?: DataV1RecallsBatchResultsResponse;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -13,7 +16,7 @@ export const v1RecallsBatchResultsResponseSchema: Schema<V1RecallsBatchResultsRe
   s.object<V1RecallsBatchResultsResponse>(
     {
       success: s.optional(s.boolean()),
-      data: s.optional(s.lazy(() => data3Schema)),
+      data: s.optional(s.lazy(() => dataV1RecallsBatchResultsResponseSchema)),
     },
     { additionalProperties: s.json() },
   );

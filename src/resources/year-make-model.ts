@@ -6,14 +6,8 @@ import { anyAuth, orAnonymous } from "../core/auth/schemes.js";
 import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
-import {
-  deepdataGetYearMakeModelSchema,
-  type DeepdataGetYearMakeModel,
-} from "../models/deepdata-get-year-make-model.js";
-import {
-  dimensionGetYearMakeModelOptionsSchema,
-  type DimensionGetYearMakeModelOptions,
-} from "../models/dimension-get-year-make-model-options.js";
+import { allTrimOptionsSchema, type AllTrimOptions } from "../models/all-trim-options.js";
+import { dimensionSchema, type Dimension } from "../models/dimension.js";
 import { errorSchema, type Error } from "../models/error.js";
 import {
   obdcodesdecoderResponseSchema,
@@ -39,7 +33,7 @@ export class YearMakeModel {
   }
 
   /**
-   * decodeObdCode
+   * OBD Codes Decoder
    *
    * @remarks
    * Decode an OBD-II diagnostic trouble code (e.g. P0115).
@@ -76,7 +70,7 @@ export class YearMakeModel {
   }
 
   /**
-   * getYearMakeModel
+   * Year Make Model
    *
    * @remarks
    * Look up vehicle data by year, make and model (and optionally trim) without a VIN.
@@ -108,7 +102,7 @@ export class YearMakeModel {
           {
             name: "allTrimOptions",
             value: request.allTrimOptions,
-            schema: s.optional(s.lazy(() => deepdataGetYearMakeModelSchema)),
+            schema: s.optional(s.lazy(() => allTrimOptionsSchema)),
           },
         ],
         headers: [],
@@ -123,7 +117,7 @@ export class YearMakeModel {
   }
 
   /**
-   * getYearMakeModelOptions
+   * Year Make Model Options
    *
    * @remarks
    * Populate Year, Make, Model, and Variant dropdown menus. Each response returns exactly one
@@ -153,11 +147,7 @@ export class YearMakeModel {
         auth: orAnonymous(anyAuth(this.#auth.apiKeyQuery, this.#auth.x402Payment)),
         pathParams: [],
         query: [
-          {
-            name: "dimension",
-            value: request.dimension,
-            schema: s.optional(s.lazy(() => dimensionGetYearMakeModelOptionsSchema)),
-          },
+          { name: "dimension", value: request.dimension, schema: s.optional(s.lazy(() => dimensionSchema)) },
           { name: "year", value: request.year, schema: s.optional(s.string()) },
           { name: "make", value: request.make, schema: s.optional(s.string()) },
           { name: "model", value: request.model, schema: s.optional(s.string()) },
@@ -210,7 +200,7 @@ export namespace YearMakeModel {
     /** The vehicle trim (e.g., XLE, XSE). */
     trim?: string;
     /** Return all trim options available for the year, make and model. Set to `1` to use. */
-    allTrimOptions?: DeepdataGetYearMakeModel;
+    allTrimOptions?: AllTrimOptions;
   };
 
   export class GetYearMakeModelError extends ApiError {
@@ -236,7 +226,7 @@ export namespace YearMakeModel {
      * Return exactly this array when required filters are present. If omitted, the response is
      * inferred automatically from `make`/`model`/`year`.
      */
-    dimension?: DimensionGetYearMakeModelOptions;
+    dimension?: Dimension;
     /**
      * Filter to a specific manufacturing year. Required when filtering by `model` without `make`.
      */

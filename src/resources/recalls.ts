@@ -45,7 +45,7 @@ export class Recalls {
   }
 
   /**
-   * downloadRecallsBatchResults
+   * Download bulk recalls batch results
    *
    * @remarks
    * Download the results of a completed batch as CSV.
@@ -84,7 +84,7 @@ export class Recalls {
   }
 
   /**
-   * getRecallsBatchResults
+   * Get bulk recalls batch results
    *
    * @remarks
    * Fetch the per-VIN recall results of a completed batch as JSON.
@@ -123,7 +123,7 @@ export class Recalls {
   }
 
   /**
-   * getRecallsBatchStatus
+   * Get bulk recalls batch status
    *
    * @remarks
    * Check the processing status of a previously submitted batch.
@@ -162,7 +162,7 @@ export class Recalls {
   }
 
   /**
-   * getRecallsByYmm
+   * Recalls by Year, Make & Model
    *
    * @remarks
    * Retrieve open safety recalls for a vehicle by year, make, and model — no VIN required.
@@ -203,7 +203,7 @@ export class Recalls {
   }
 
   /**
-   * getVehicleRecalls
+   * Vehicle Recalls
    *
    * @remarks
    * Retrieve open safety recalls for a vehicle by VIN.
@@ -240,7 +240,7 @@ export class Recalls {
   }
 
   /**
-   * submitRecallsBatch
+   * Submit a bulk recalls batch
    *
    * @remarks
    * Submit up to 10,000 VINs for asynchronous recall processing. Provide VINs as a JSON array

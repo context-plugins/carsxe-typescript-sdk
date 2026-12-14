@@ -7,7 +7,7 @@ The Carsxe SDK for TypeScript provides typed access to the Carsxe REST APIs from
 > [!TIP]
 > **Looking for a specific signature, request field, model, enum or error type?** This SDK ships a generated, machine-readable **[SDK map](sdk-map.md)** — a lookup index of the whole TypeScript surface. Consult it **before** grepping or scanning the source tree; it answers most contract questions directly and, where a source file is genuinely needed, names the exact one to open. Details under [SDK map](#sdk-map).
 
-CarsXE is a vehicle data API platform offering VIN decoding, vehicle specifications, market value, license plate decoding, vehicle recalls and related lookups. All endpoints accept an API key as a query string parameter `key`., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC.
+CarsXE is a vehicle data API platform offering VIN decoding, vehicle specifications, market value, license plate decoding, vehicle recalls and related lookups. All endpoints accept an API key as a query string parameter `key`.
 
 ---
 

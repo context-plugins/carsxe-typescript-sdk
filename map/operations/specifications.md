@@ -40,18 +40,18 @@ Accessor: `client.specifications` · Source: `src/resources/specifications.ts` �
 
 **Fields** — `Specifications.GetVehicleSpecsRequest` (4):
 
-| Field | Channel | Wire | Type | Req |
-| --- | --- | --- | --- | --- |
-| `vin` | `query` | — | `string` | yes |
-| `format` | `query` | — | `FormatVariantJgsrfi` | no |
-| `deepdata` | `query` | — | `DeepdataGetVehicleSpecs` | no |
-| `disableIntVinDecoding` | `query` | `disableIntVINDecoding` | `DisableIntVinDecodingGetVehicleSpecs` | no |
+| Field | Channel | Wire | Type | Req | Default |
+| --- | --- | --- | --- | --- | --- |
+| `vin` | `query` | — | `string` | yes | — |
+| `format` | `query` | — | `Format` | no | `Format.Json` |
+| `deepdata` | `query` | — | `Deepdata` | no | — |
+| `disableIntVinDecoding` | `query` | `disableIntVINDecoding` | `DisableIntVinDecoding` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `FormatVariantJgsrfi` | `formatVariantJgsrfiSchema` | `src/models/format-variant-jgsrfi.ts` |
-| `DeepdataGetVehicleSpecs` | `deepdataGetVehicleSpecsSchema` | `src/models/deepdata-get-vehicle-specs.ts` |
-| `DisableIntVinDecodingGetVehicleSpecs` | `disableIntVinDecodingGetVehicleSpecsSchema` | `src/models/disable-int-vin-decoding-get-vehicle-specs.ts` |
+| `Format` | `formatSchema` | `src/models/format.ts` |
+| `Deepdata` | `deepdataSchema` | `src/models/deepdata.ts` |
+| `DisableIntVinDecoding` | `disableIntVinDecodingSchema` | `src/models/disable-int-vin-decoding.ts` |
 | `SpecsResponse` | `specsResponseSchema` | `src/models/specs-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 | `UsageLimitError` | `usageLimitErrorSchema` | `src/models/usage-limit-error.ts` |

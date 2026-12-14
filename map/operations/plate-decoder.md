@@ -18,16 +18,16 @@ Accessor: `client.plateDecoder` · Source: `src/resources/plate-decoder.ts` · 3
 
 **Fields** — `PlateDecoder.DecodePlateRequest` (4):
 
-| Field | Channel | Type | Req |
-| --- | --- | --- | --- |
-| `plate` | `query` | `string` | yes |
-| `state` | `query` | `string` | yes |
-| `country` | `query` | `string` | no |
-| `format` | `query` | `FormatVariantJgsrfi` | no |
+| Field | Channel | Type | Req | Default |
+| --- | --- | --- | --- | --- |
+| `plate` | `query` | `string` | yes | — |
+| `state` | `query` | `string` | yes | — |
+| `country` | `query` | `string` | no | — |
+| `format` | `query` | `Format` | no | `Format.Json` |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `FormatVariantJgsrfi` | `formatVariantJgsrfiSchema` | `src/models/format-variant-jgsrfi.ts` |
+| `Format` | `formatSchema` | `src/models/format.ts` |
 | `PlatedecoderResponse` | `platedecoderResponseSchema` | `src/models/platedecoder-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 | `UsageLimitError` | `usageLimitErrorSchema` | `src/models/usage-limit-error.ts` |
@@ -74,11 +74,11 @@ Accessor: `client.plateDecoder` · Source: `src/resources/plate-decoder.ts` · 3
 | --- | --- | --- | --- | --- |
 | `plate` | `query` | — | `string` | yes |
 | `state` | `query` | — | `string` | yes |
-| `decodeVin` | `query` | `decodeVIN` | `DecodeVinDecodeUsPlate` | no |
+| `decodeVin` | `query` | `decodeVIN` | `DecodeVin` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `DecodeVinDecodeUsPlate` | `decodeVinDecodeUsPlateSchema` | `src/models/decode-vin-decode-us-plate.ts` |
+| `DecodeVin` | `decodeVinSchema` | `src/models/decode-vin.ts` |
 | `V1UsPlatedecoderResponse` | `v1UsPlatedecoderResponseSchema` | `src/models/v1-us-platedecoder-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
 | `UsageLimitError` | `usageLimitErrorSchema` | `src/models/usage-limit-error.ts` |
